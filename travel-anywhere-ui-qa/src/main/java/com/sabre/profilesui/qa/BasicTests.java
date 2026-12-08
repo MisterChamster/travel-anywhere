@@ -2,36 +2,54 @@ package com.sabre.profilesui.qa;
 
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import com.sabre.profilesui.qa.components.page.MainPage;
 import org.testng.annotations.Test;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-public class BasicTests {
-    private static Playwright playwright;
-    private static Browser browser;
-    private static BrowserContext context;
-    private static Page page;
+public class BasicTests extends PlaywriteRunner {
+    @Test
+    public void test1() {
+        try (Playwright playwright = Playwright.create()) {
 
-    static String atkToken = System.getProperty("atkToken");
+            Page page = SetupLogin(playwright);
+            OpenBookingMenuFromMap(page);
+            shouldCreateValidBooking(page);
 
-    @BeforeClass
-    public void setUp() {
-        playwright = Playwright.create();
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
-        context = browser.newContext();
-        page = context.newPage();
-        page.navigate("http://localhost:3000/");
+        }
     }
 
     @Test
-    public void test1() {
-        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Login")).click();
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("ATK Token")).click();
-        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("ATK Token")).fill(atkToken);
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Login")).click();
-        page.locator("div").filter(new Locator.FilterOptions().setHasText("+− Leaflet | © OpenStreetMap")).nth(3).click();
+    public void test2() {
+        try (Playwright playwright = Playwright.create()) {
+
+            Page page = SetupLogin(playwright);
+            OpenBookingMenuFromMap(page);
+            shouldBookingWithNegativeGestsCountFail(page);
+        }
+    }
+
+    private static void shouldBookingWithNegativeGestsCountFail(Page page) {
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("First name")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("First name")).fill("First Name");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Last name")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Last name")).fill("LastName");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Birth Date")).fill("2008-01-01");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Email")).click();
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Email")).fill("ala@ma.kota");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Start Date")).fill("2028-01-01");
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("End Date")).fill("2028-05-05");
+        page.getByRole(AriaRole.SPINBUTTON, new Page.GetByRoleOptions().setName("Number Of Guests")).click();
+        page.getByRole(AriaRole.SPINBUTTON, new Page.GetByRoleOptions().setName("Number Of Guests")).fill("-1");
+        String hotelName = page.locator(".hotelName").textContent();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();
+        assertThat(page.locator(".numberOfGuestsGroup .invalid-feedback")).hasText("At least one guest is required");
+    }
+
+    private static void OpenBookingMenuFromMap(Page page) {
+        new MainPage(page).clickOnMap();
         page.locator(".btn").first().click();
+    }
+    private static void shouldCreateValidBooking(Page page) {
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("First name")).click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("First name")).fill("First Name");
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Last name")).click();
@@ -46,19 +64,5 @@ public class BasicTests {
         String hotelName = page.locator(".hotelName").textContent();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();
         assertThat(page.locator(".hotelName")).hasText(hotelName);
-    }
-
-    @Test
-    public void testRequiredFirstName() {
-        page.locator(".firstName").clear();
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();
-        assertThat(page.locator("#firstName + .invalid-feedback")).hasText("Required");
-    }
-
-    @AfterClass
-    public void tearDown() {
-        if (context != null) context.close();
-        if (browser != null) browser.close();
-        if (playwright != null) playwright.close();
     }
 }
