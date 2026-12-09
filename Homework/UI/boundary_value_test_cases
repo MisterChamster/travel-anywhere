@@ -1,0 +1,139 @@
+Boundary Value Test Cases
+
+Number of Guests (min 1, max 10):
+  - Title: Zero guests is rejected
+  - test ID: ui_guests_zero
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Number Of Guests 0
+      - click Submit
+  - expected result:
+      - message "At least one guest is required" is displayed
+  - postconditions:
+      - none
+
+  - Title: One guest is accepted
+  - test ID: ui_guests_one
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Number Of Guests 1
+      - click Submit
+  - expected result:
+      - user is redirected to /bookings
+  - postconditions:
+      - none
+
+  - Title: Ten guests is accepted
+  - test ID: ui_guests_ten
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Number Of Guests 10
+      - click Submit
+  - expected result:
+      - user is redirected to /bookings
+  - postconditions:
+      - none
+
+  - Title: Eleven guests is rejected
+  - test ID: ui_guests_eleven
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Number Of Guests 11
+      - click Submit
+  - expected result:
+      - validation message is displayed under Number Of Guests
+  - postconditions:
+      - none
+
+
+Start Date cannot be in the past:
+  - Title: Start date yesterday is rejected
+  - test ID: ui_start_date_yesterday
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Start Date today-1
+      - click Submit
+  - expected result:
+      - validation message is displayed under Start Date
+  - postconditions:
+      - none
+
+  - Title: Start date today is accepted
+  - test ID: ui_start_date_today
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Start Date today, End Date today+2
+      - click Submit
+  - expected result:
+      - user is redirected to /bookings
+  - postconditions:
+      - none
+
+
+End Date must be after Start Date:
+  - Title: End date equal to start date is rejected
+  - test ID: ui_end_equal_start
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Start Date today+5, End Date today+5
+      - click Submit
+  - expected result:
+      - validation message is displayed under End Date
+  - postconditions:
+      - none
+
+  - Title: End date one day after start date is accepted
+  - test ID: ui_end_one_day_after_start
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Start Date today+5, End Date today+6
+      - click Submit
+  - expected result:
+      - user is redirected to /bookings
+  - postconditions:
+      - none
+
+
+Text Fields (First Name / Last Name maxLength 40):
+  - Title: First name with 40 characters is accepted
+  - test ID: ui_first_name_40_chars
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, First Name with 40 characters
+      - click Submit
+  - expected result:
+      - no validation message under First Name
+  - postconditions:
+      - none
+
+  - Title: Last name with 41 characters is rejected
+  - test ID: ui_last_name_41_chars
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, Last Name with 41 characters
+      - click Submit
+  - expected result:
+      - validation message is displayed under Last Name
+      - (BE allows only 32 characters for last name - inconsistency to clarify)
+  - postconditions:
+      - none

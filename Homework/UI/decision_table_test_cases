@@ -1,0 +1,26 @@
+Decision Table Test Cases
+
+Order Button:
+  - Title: Order button visible for hotel
+  - test ID: order_button_hotel
+  - preconditions:
+      - user is logged in with ATK token
+      - only "hotel" filter is checked
+  - test steps:
+      - click on the map
+  - expected result:
+      - every location on the list has "Order" button
+  - postconditions:
+      - none
+
+  - Title: Order button not visible for air, rail and car
+  - test ID: order_button_not_hotel
+  - preconditions:
+      - user is logged in with ATK token
+      - "hotel" filter is unchecked
+  - test steps:
+      - click on the map
+  - expected result:
+      - no location on the list has "Order" button
+  - postconditions:
+      - none
