@@ -1,0 +1,191 @@
+Boundary Value Test Cases:
+
+Start Date must be today or in the future:
+  - Title: Start date yesterday is rejected
+  - test ID: start_date_yesterday
+  - preconditions:
+      - create FutureOrCurrentDateValidator
+  - test steps:
+      - call isValid with date today-1
+  - expected result:
+      - false is returned
+  - postconditions:
+      - none
+
+  - Title: Start date today is accepted
+  - test ID: start_date_today
+  - preconditions:
+      - create FutureOrCurrentDateValidator
+  - test steps:
+      - call isValid with today's date
+  - expected result:
+      - true is returned
+  - postconditions:
+      - none
+
+  - Title: Start date tomorrow is accepted
+  - test ID: start_date_tomorrow
+  - preconditions:
+      - create FutureOrCurrentDateValidator
+  - test steps:
+      - call isValid with date today+1
+  - expected result:
+      - true is returned
+  - postconditions:
+      - none
+
+
+End Date must be in the future:
+  - Title: End date today is rejected
+  - test ID: end_date_today
+  - preconditions:
+      - create FutureDateValidator
+  - test steps:
+      - call isValid with today's date
+  - expected result:
+      - false is returned
+  - postconditions:
+      - none
+
+  - Title: End date tomorrow is accepted
+  - test ID: end_date_tomorrow
+  - preconditions:
+      - create FutureDateValidator
+  - test steps:
+      - call isValid with date today+1
+  - expected result:
+      - true is returned
+  - postconditions:
+      - none
+
+
+End Date after Start Date:
+  - Title: End date before start date is rejected
+  - test ID: end_before_start
+  - preconditions:
+      - create EndDateAfterStartDateValidator
+  - test steps:
+      - call isValid with start today+5 and end today+4
+  - expected result:
+      - false is returned
+  - postconditions:
+      - none
+
+  - Title: End date equal to start date is rejected
+  - test ID: end_equal_start
+  - preconditions:
+      - create EndDateAfterStartDateValidator
+  - test steps:
+      - call isValid with start today+5 and end today+5
+  - expected result:
+      - false is returned
+  - postconditions:
+      - none
+
+  - Title: End date one day after start date is accepted
+  - test ID: end_one_day_after_start
+  - preconditions:
+      - create EndDateAfterStartDateValidator
+  - test steps:
+      - call isValid with start today+5 and end today+6
+  - expected result:
+      - true is returned
+  - postconditions:
+      - none
+
+
+Number of Guests (min 1, max 10):
+  - Title: Zero guests is rejected
+  - test ID: guests_zero
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set numberOfGuests to 0
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - ResponseStatusException with status 400 is thrown
+  - postconditions:
+      - none
+
+  - Title: One guest is accepted
+  - test ID: guests_one
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set numberOfGuests to 1
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - no exception is thrown
+  - postconditions:
+      - none
+
+  - Title: Ten guests is accepted
+  - test ID: guests_ten
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set numberOfGuests to 10
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - no exception is thrown
+  - postconditions:
+      - none
+
+  - Title: Eleven guests is rejected
+  - test ID: guests_eleven
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set numberOfGuests to 11
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - ResponseStatusException with status 400 is thrown
+      - (expected to FAIL: validator only checks > 0, requirement says max 10)
+  - postconditions:
+      - none
+
+
+Text Fields (spec: minLength 2, lastName maxLength 32):
+  - Title: Last name with 32 characters is accepted
+  - test ID: last_name_32_chars
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set lastName to a 32-character string
+      - validate the request
+  - expected result:
+      - no validation error
+  - postconditions:
+      - none
+
+  - Title: Last name with 33 characters is rejected
+  - test ID: last_name_33_chars
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set lastName to a 33-character string
+      - validate the request
+  - expected result:
+      - validation error / status 400
+      - (UI requirement allows 40 characters - inconsistency to clarify)
+  - postconditions:
+      - none
+
+  - Title: First name with 1 character is rejected
+  - test ID: first_name_1_char
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set firstName to "A"
+      - validate the request
+  - expected result:
+      - validation error / status 400
+  - postconditions:
+      - none

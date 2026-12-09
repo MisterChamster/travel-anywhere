@@ -1,0 +1,119 @@
+Equivalence Class Test Cases
+
+Required Fields:
+  - Title: Empty hotel ID is rejected
+  - test ID: required_hotel_id_empty
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set hotelId to ""
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - ResponseStatusException with status 400 and reason "Hotel ID is required"
+  - postconditions:
+      - none
+
+  - Title: Request with all required fields filled correctly is accepted
+  - test ID: required_all_fields_valid
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - do not change any field
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - no exception is thrown (API: status 200 and id of the new booking)
+  - postconditions:
+      - none
+
+  - Title: Missing hotel name is rejected
+  - test ID: required_hotel_name_null
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set hotelName to null
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - ResponseStatusException with status 400 and reason "Hotel Name is required"
+  - postconditions:
+      - none
+
+  - Title: Missing start date is rejected with 400
+  - test ID: required_start_date_null
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set startDate to null
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - ResponseStatusException with status 400
+      - (expected to FAIL: code throws NullPointerException -> 500)
+  - postconditions:
+      - none
+
+  - Title: Invalid email format is rejected
+  - test ID: required_email_invalid
+  - preconditions:
+      - prepare valid request
+      - prepare empty list of existing bookings
+  - test steps:
+      - set email to "abc@"
+      - validate the request
+  - expected result:
+      - validation error / status 400
+  - postconditions:
+      - none
+
+
+Date Format:
+  - Title: Start date in invalid format is rejected
+  - test ID: start_date_invalid_format
+  - preconditions:
+      - create FutureOrCurrentDateValidator
+  - test steps:
+      - call isValid with "2030-13-45"
+  - expected result:
+      - false is returned
+  - postconditions:
+      - none
+
+
+Filter by Name (classes: matches first name / matches last name / no match):
+  - Title: Filter by first name
+  - test ID: controller_filter_first_name
+  - preconditions:
+      - create new BookingController
+      - create booking for "Sabre Academy"
+  - test steps:
+      - call getBookings with name "Sabre"
+  - expected result:
+      - list contains 1 booking
+  - postconditions:
+      - none
+
+  - Title: Filter by last name
+  - test ID: controller_filter_last_name
+  - preconditions:
+      - create new BookingController
+      - create booking for "Sabre Academy"
+  - test steps:
+      - call getBookings with name "Academy"
+  - expected result:
+      - list contains 1 booking
+  - postconditions:
+      - none
+
+  - Title: Filter with no match
+  - test ID: controller_filter_no_match
+  - preconditions:
+      - create new BookingController
+      - create booking for "Sabre Academy"
+  - test steps:
+      - call getBookings with name "Nobody"
+  - expected result:
+      - empty list is returned
+  - postconditions:
+      - none

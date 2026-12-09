@@ -1,0 +1,52 @@
+Other Backend Unit Test Cases
+
+Controller is created with each case starts from a new instance.
+  - Title: Created booking is returned by GET
+  - test ID: controller_create_then_get
+  - preconditions:
+      - create new BookingController (empty list)
+  - test steps:
+      - call createBooking with valid request
+      - call getBookings with no name filter
+  - expected result:
+      - list contains 1 booking with generated id and data from the request
+  - postconditions:
+      - none
+
+  - Title: POST response matches API spec
+  - test ID: controller_post_response_format
+  - preconditions:
+      - create new BookingController
+  - test steps:
+      - call createBooking with valid request
+  - expected result:
+      - response body contains only the booking id, as in spec ({"id": "..."})
+      - (expected to FAIL: code returns text "Booking created successfully with ID: ...")
+  - postconditions:
+      - none
+
+  - Title: Rejected booking is not stored
+  - test ID: controller_rejected_not_stored
+  - preconditions:
+      - create new BookingController (empty list)
+  - test steps:
+      - call createBooking with request where hotelId is ""
+      - call getBookings with no name filter
+  - expected result:
+      - createBooking returns status 400
+      - list of bookings is empty
+  - postconditions:
+      - none
+
+  - Title: Second conflicting booking returns 409
+  - test ID: controller_conflict_409
+  - preconditions:
+      - create new BookingController (empty list)
+      - call createBooking with valid request
+  - test steps:
+      - call createBooking again with the same request
+  - expected result:
+      - second call returns status 409
+      - list contains only 1 booking
+  - postconditions:
+      - none

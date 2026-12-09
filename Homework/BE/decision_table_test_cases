@@ -1,0 +1,86 @@
+Decision Table Test Cases
+
+Booking Conflict:
+  - Title: Same user, same dates, different hotel
+  - test ID: conflict_same_user_same_dates
+  - preconditions:
+      - prepare valid request (today+10 .. today+12)
+      - existing booking: same email, other hotel, today+10 .. today+12
+  - test steps:
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - ResponseStatusException with status 409 is thrown
+  - postconditions:
+      - none
+
+  - Title: Same user, partially overlapping dates, different hotel
+  - test ID: conflict_same_user_partial_overlap
+  - preconditions:
+      - prepare valid request (today+10 .. today+12)
+      - existing booking: same email, other hotel, today+11 .. today+15
+  - test steps:
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - ResponseStatusException with status 409 is thrown
+  - postconditions:
+      - none
+
+  - Title: Same user, separate dates
+  - test ID: conflict_same_user_disjoint_dates
+  - preconditions:
+      - prepare valid request (today+10 .. today+12)
+      - existing booking: same email, other hotel, today+1 .. today+3
+  - test steps:
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - no exception is thrown
+  - postconditions:
+      - none
+
+  - Title: Different user, same dates
+  - test ID: conflict_other_user_same_dates
+  - preconditions:
+      - prepare valid request (today+10 .. today+12)
+      - existing booking: email "someone@else.com", today+10 .. today+12
+  - test steps:
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - no exception is thrown
+  - postconditions:
+      - none
+
+  - Title: Same user, same dates, same hotel
+  - test ID: conflict_same_user_same_hotel
+  - preconditions:
+      - prepare valid request (today+10 .. today+12)
+      - existing booking: same email, same hotel, today+10 .. today+12
+  - test steps:
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - to clarify: requirement only mentions "different hotels", code returns 409
+  - postconditions:
+      - none
+
+  - Title: Same user, new booking starts on the day the previous one ends
+  - test ID: conflict_same_user_touching_dates
+  - preconditions:
+      - prepare valid request (today+10 .. today+12)
+      - existing booking: same email, other hotel, today+8 .. today+10
+  - test steps:
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - to clarify: check-out and check-in on the same day; code returns 409
+  - postconditions:
+      - none
+
+  - Title: Same user with email in different letter case
+  - test ID: conflict_email_case
+  - preconditions:
+      - prepare valid request with email "academy@sabre.com"
+      - existing booking: email "Academy@Sabre.com", same dates
+  - test steps:
+      - call BookingValidator.validateCreateBookingRequest
+  - expected result:
+      - to clarify: same user? code compares exactly and accepts the booking
+  - postconditions:
+      - none
