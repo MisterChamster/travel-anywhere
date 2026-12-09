@@ -1,5 +1,6 @@
 package com.sabre.profilesui.qa.components;
 
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 
 import java.util.List;
@@ -21,5 +22,15 @@ public class LocationList {
         return page.locator(".location .category").allTextContents().stream()
                 .map(text -> text.replace("Category:", "").trim())
                 .toList();
+    }
+
+    /** All locations currently displayed on the list. */
+    public Locator locations() {
+        return page.locator(".searchResultList .location");
+    }
+
+    /** "No results found. Click on map to select different location." panel. */
+    public Locator emptyResultsMessage() {
+        return page.locator(".searchResultList .emptyResults");
     }
 }
