@@ -1,0 +1,94 @@
+Equivalence Class Test Cases
+
+Location Filtering (classes: some categories active / no category active / all categories active):
+  - Title: Only rail and car filters active shows only rail and car locations
+  - test ID: filter_only_rail_and_car
+  - preconditions:
+      - user is logged in with ATK token
+      - main page is opened
+  - test steps:
+      - uncheck hotel and air filters
+      - keep rail and car filters checked
+      - click on the map
+  - expected result:
+      - result list is not empty
+      - every location on the list has category RAIL or CAR
+  - postconditions:
+      - none
+
+  - Title: No filter active shows empty list with information message
+  - test ID: filter_none_active
+  - preconditions:
+      - user is logged in with ATK token
+      - main page is opened
+  - test steps:
+      - click on the map
+      - wait until locations are displayed on the list
+      - uncheck hotel, air, rail and car filters
+  - expected result:
+      - no location is displayed on the list
+      - information message is displayed:
+        "No results found. Click on map to select different location."
+      - (expected to FAIL: list is empty but no message is shown - the message
+        is displayed only when the search returns nothing, not when all
+        filters are unchecked; requirement has no dedicated "no active filter" message - to clarify)
+  - postconditions:
+      - none
+
+  - Title: All filters active shows locations of every category
+  - test ID: filter_all_active
+  - preconditions:
+      - user is logged in with ATK token
+      - main page is opened
+  - test steps:
+      - keep all filters checked (default)
+      - click on the map
+  - expected result:
+      - result list is not empty
+      - every category on the list is one of HOTEL, AIR, RAIL, CAR
+  - postconditions:
+      - none
+
+
+Booking Form Required Fields (classes: field empty / all fields valid):
+  - Title: Empty first name shows required message
+  - test ID: form_first_name_empty
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - leave all fields empty
+      - click Submit
+  - expected result:
+      - message "First name is required" is displayed under First Name
+      - user stays on the booking form
+  - postconditions:
+      - none
+
+  - Title: Invalid email format shows validation message
+  - test ID: form_email_invalid
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly, email abc@
+      - click Submit
+  - expected result:
+      - validation message is displayed under Email
+      - booking is not created
+  - postconditions:
+      - none
+
+  - Title: Form with all fields filled correctly creates booking
+  - test ID: form_all_fields_valid
+  - preconditions:
+      - user is logged in with ATK token
+      - booking form of the first hotel is opened
+  - test steps:
+      - fill all fields correctly (unique email, start today+10, end today+12, 5 guests)
+      - click Submit
+  - expected result:
+      - user is redirected to /bookings
+      - booking with the given email and hotel name is on the list
+  - postconditions:
+      - none

@@ -1,0 +1,52 @@
+Other UI Test Cases (end-to-end user paths)
+
+  - Title: Not logged in user gets error when searching locations
+  - test ID: search_not_logged_in
+  - preconditions:
+      - no atkCookie in browser
+      - main page is opened
+  - test steps:
+      - click on the map
+  - expected result:
+      - message "Failed to fetch locations. You may not be logged in." is displayed
+  - postconditions:
+      - none
+
+  - Title: Clicking map marker selects location on the list
+  - test ID: map_marker_selects_location
+  - preconditions:
+      - user is logged in with ATK token
+      - locations are displayed after clicking on the map
+  - test steps:
+      - click on one of the markers on the map
+  - expected result:
+      - popup with location name is displayed
+      - the same location is selected and scrolled into view on the list
+  - postconditions:
+      - none
+
+  - Title: Created booking is shown on Bookings page
+  - test ID: bookings_list_after_create
+  - preconditions:
+      - user is logged in with ATK token
+  - test steps:
+      - click on the map, click "Order" on the first hotel
+      - fill the form correctly and click "Submit"
+  - expected result:
+      - Bookings page shows the hotel name
+      - row "From: <startDate> to: <endDate>, for <numberOfGuests> guests"
+      - row "Booked by <firstName> <lastName>, email: <email>"
+  - postconditions:
+      - none
+
+  - Title: Sign out removes access to bookings
+  - test ID: sign_out
+  - preconditions:
+      - user is logged in with ATK token
+  - test steps:
+      - click "Sign out"
+  - expected result:
+      - "Login" link is visible in header
+      - "Bookings" link is not visible
+  - postconditions:
+      - none
