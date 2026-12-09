@@ -37,7 +37,7 @@ Equivalence Class Test Cases (negative cases):
   - set all filters to unchecked
   - click on the Wawel Royal Castle
 - expected result:
-  - no message or search results will be displayed
+  - error message "All filters turned on, there are no object to display."
 - postconditions:
   - disable filtering restrictions again
   - log out

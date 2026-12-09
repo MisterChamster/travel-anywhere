@@ -1,0 +1,10 @@
+search_with_inactive_filters_0:
+ - Aplications returns only empty list with no error message
+
+belarus_border_comparison:
+ - Application is not returning any hotels on Belarus
+
+search_radius_length:
+ - search radius excides 35km - this is an incomplaienc with documentation
+
+ 
